@@ -34,7 +34,6 @@ __decorate([
     __metadata("design:type", booking_model_1.Booking)
 ], BookingSeat.prototype, "booking", void 0);
 __decorate([
-    (0, sequelize_typescript_1.Index)({ name: 'uniq_show_seat', unique: true }),
     (0, sequelize_typescript_1.ForeignKey)(() => show_model_1.Show),
     (0, sequelize_typescript_1.AllowNull)(false),
     (0, sequelize_typescript_1.Column)(sequelize_typescript_1.DataType.UUID),
@@ -45,7 +44,6 @@ __decorate([
     __metadata("design:type", show_model_1.Show)
 ], BookingSeat.prototype, "show", void 0);
 __decorate([
-    (0, sequelize_typescript_1.Index)({ name: 'uniq_show_seat', unique: true }),
     (0, sequelize_typescript_1.ForeignKey)(() => seat_model_1.Seat),
     (0, sequelize_typescript_1.AllowNull)(false),
     (0, sequelize_typescript_1.Column)(sequelize_typescript_1.DataType.UUID),
@@ -62,6 +60,13 @@ __decorate([
     __metadata("design:type", Number)
 ], BookingSeat.prototype, "price", void 0);
 exports.BookingSeat = BookingSeat = __decorate([
-    (0, sequelize_typescript_1.Table)({ tableName: 'booking_seats', timestamps: true, underscored: true })
+    (0, sequelize_typescript_1.Table)({
+        tableName: 'booking_seats',
+        timestamps: true,
+        underscored: true,
+        indexes: [
+            { name: 'uniq_show_seat', unique: true, fields: ['show_id', 'seat_id'] },
+        ],
+    })
 ], BookingSeat);
 //# sourceMappingURL=booking-seat.model.js.map

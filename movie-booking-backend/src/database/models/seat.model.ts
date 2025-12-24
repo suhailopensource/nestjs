@@ -8,18 +8,26 @@ import {
   AllowNull,
   ForeignKey,
   BelongsTo,
-  Index,
 } from 'sequelize-typescript';
 import { Screen } from './screen.model';
 
-@Table({ tableName: 'seats', timestamps: true, underscored: true })
+@Table({
+  tableName: 'seats',
+  timestamps: true,
+  underscored: true,
+  indexes: [
+    // IMPORTANT: Use DB column names when underscored=true.
+    // Otherwise Sequelize may try to create an index on "screenId" (non-existent),
+    // instead of "screen_id".
+    { name: 'uniq_screen_seat', unique: true, fields: ['screen_id', 'row', 'col'] },
+  ],
+})
 export class Seat extends Model<Seat> {
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
   declare id: string;
 
-  @Index({ name: 'uniq_screen_seat', unique: true })
   @ForeignKey(() => Screen)
   @AllowNull(false)
   @Column(DataType.UUID)
@@ -28,12 +36,10 @@ export class Seat extends Model<Seat> {
   @BelongsTo(() => Screen)
   declare screen?: Screen;
 
-  @Index({ name: 'uniq_screen_seat', unique: true })
   @AllowNull(false)
   @Column(DataType.INTEGER)
   declare row: number;
 
-  @Index({ name: 'uniq_screen_seat', unique: true })
   @AllowNull(false)
   @Column(DataType.INTEGER)
   declare col: number;

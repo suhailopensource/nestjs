@@ -8,13 +8,20 @@ import {
   AllowNull,
   ForeignKey,
   BelongsTo,
-  Index,
 } from 'sequelize-typescript';
 import { Booking } from './booking.model';
 import { Show } from './show.model';
 import { Seat } from './seat.model';
 
-@Table({ tableName: 'booking_seats', timestamps: true, underscored: true })
+@Table({
+  tableName: 'booking_seats',
+  timestamps: true,
+  underscored: true,
+  indexes: [
+    // Prevent double-booking the same seat for the same show.
+    { name: 'uniq_show_seat', unique: true, fields: ['show_id', 'seat_id'] },
+  ],
+})
 export class BookingSeat extends Model<BookingSeat> {
   @PrimaryKey
   @Default(DataType.UUIDV4)
@@ -29,7 +36,6 @@ export class BookingSeat extends Model<BookingSeat> {
   @BelongsTo(() => Booking)
   declare booking?: Booking;
 
-  @Index({ name: 'uniq_show_seat', unique: true })
   @ForeignKey(() => Show)
   @AllowNull(false)
   @Column(DataType.UUID)
@@ -38,7 +44,6 @@ export class BookingSeat extends Model<BookingSeat> {
   @BelongsTo(() => Show)
   declare show?: Show;
 
-  @Index({ name: 'uniq_show_seat', unique: true })
   @ForeignKey(() => Seat)
   @AllowNull(false)
   @Column(DataType.UUID)

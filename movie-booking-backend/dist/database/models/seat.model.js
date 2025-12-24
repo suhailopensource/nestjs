@@ -22,7 +22,6 @@ __decorate([
     __metadata("design:type", String)
 ], Seat.prototype, "id", void 0);
 __decorate([
-    (0, sequelize_typescript_1.Index)({ name: 'uniq_screen_seat', unique: true }),
     (0, sequelize_typescript_1.ForeignKey)(() => screen_model_1.Screen),
     (0, sequelize_typescript_1.AllowNull)(false),
     (0, sequelize_typescript_1.Column)(sequelize_typescript_1.DataType.UUID),
@@ -33,13 +32,11 @@ __decorate([
     __metadata("design:type", screen_model_1.Screen)
 ], Seat.prototype, "screen", void 0);
 __decorate([
-    (0, sequelize_typescript_1.Index)({ name: 'uniq_screen_seat', unique: true }),
     (0, sequelize_typescript_1.AllowNull)(false),
     (0, sequelize_typescript_1.Column)(sequelize_typescript_1.DataType.INTEGER),
     __metadata("design:type", Number)
 ], Seat.prototype, "row", void 0);
 __decorate([
-    (0, sequelize_typescript_1.Index)({ name: 'uniq_screen_seat', unique: true }),
     (0, sequelize_typescript_1.AllowNull)(false),
     (0, sequelize_typescript_1.Column)(sequelize_typescript_1.DataType.INTEGER),
     __metadata("design:type", Number)
@@ -51,6 +48,13 @@ __decorate([
     __metadata("design:type", String)
 ], Seat.prototype, "type", void 0);
 exports.Seat = Seat = __decorate([
-    (0, sequelize_typescript_1.Table)({ tableName: 'seats', timestamps: true, underscored: true })
+    (0, sequelize_typescript_1.Table)({
+        tableName: 'seats',
+        timestamps: true,
+        underscored: true,
+        indexes: [
+            { name: 'uniq_screen_seat', unique: true, fields: ['screen_id', 'row', 'col'] },
+        ],
+    })
 ], Seat);
 //# sourceMappingURL=seat.model.js.map
