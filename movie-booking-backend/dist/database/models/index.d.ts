@@ -1,0 +1,11 @@
+import { User } from './user.model';
+import { Movie } from './movie.model';
+import { Theatre } from './theatre.model';
+import { Screen } from './screen.model';
+import { Seat } from './seat.model';
+import { Show } from './show.model';
+import { Booking } from './booking.model';
+import { BookingSeat } from './booking-seat.model';
+import { Payment } from './payment.model';
+export declare const models: (typeof Movie | typeof Show | typeof Theatre | typeof Screen | typeof Seat | typeof Booking | typeof BookingSeat | typeof Payment | typeof User)[];
+export { User, Movie, Theatre, Screen, Seat, Show, Booking, BookingSeat, Payment, };
