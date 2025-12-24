@@ -12,8 +12,9 @@ export type JwtPayload = {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(config: ConfigService<AppConfig>) {
-    const secret = String(config.getOrThrow('jwt').secret);
+  constructor(config: ConfigService<AppConfig, true>) {
+    const jwt = config.getOrThrow('jwt', { infer: true });
+    const secret = String(jwt.secret);
     // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     super({
       // passport-jwt types can be loose under strict-eslint rules

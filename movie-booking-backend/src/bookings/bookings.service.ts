@@ -42,7 +42,8 @@ export class BookingsService {
       );
     }
 
-    const holdMinutes = Number(this.config.getOrThrow('booking').holdMinutes);
+    const bookingConfig = this.config.getOrThrow('booking', { infer: true });
+    const holdMinutes = bookingConfig.holdMinutes;
     const expiresAt = new Date(Date.now() + holdMinutes * 60_000);
     const price = show.basePrice;
     const totalAmount = price * dto.seatIds.length;

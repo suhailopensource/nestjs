@@ -15,8 +15,8 @@ import { JwtStrategy } from './jwt.strategy';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (config: ConfigService<AppConfig>) => {
-        const jwt = config.getOrThrow('jwt');
+      useFactory: (config: ConfigService<AppConfig, true>) => {
+        const jwt = config.getOrThrow('jwt', { infer: true });
         return {
           secret: jwt.secret,
           signOptions: {

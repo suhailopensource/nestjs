@@ -24,9 +24,9 @@ import { QueuesModule } from './queues/queues.module';
     }),
     SequelizeModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService<AppConfig>) => {
-        const db = config.getOrThrow('db');
-        const nodeEnv = config.getOrThrow('nodeEnv');
+      useFactory: (config: ConfigService<AppConfig, true>) => {
+        const db = config.getOrThrow('db', { infer: true });
+        const nodeEnv = config.getOrThrow('nodeEnv', { infer: true });
         return {
           dialect: 'postgres',
           host: db.host,
@@ -43,8 +43,8 @@ import { QueuesModule } from './queues/queues.module';
     }),
     BullModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService<AppConfig>) => {
-        const redis = config.getOrThrow('redis');
+      useFactory: (config: ConfigService<AppConfig, true>) => {
+        const redis = config.getOrThrow('redis', { infer: true });
         return {
           connection: {
             host: redis.host,
